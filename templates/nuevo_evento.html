@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Invitación</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Nueva invitación</h1>
+
+    <form action="/admin/nuevo" method="post" enctype="multipart/form-data">
+
+        <label>Título del evento</label>
+        <input type="text" name="titulo" required placeholder="Cumple de Brianna">
+
+        <label>Link corto</label>
+        <input type="text" name="slug" required placeholder="brianna-cumple-5">
+
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Brianna">
+
+        <label>Edad</label>
+        <input type="text" name="edad" placeholder="5">
+
+        <label>Fecha</label>
+        <input type="date" name="fecha">
+
+        <label>Hora</label>
+        <input type="time" name="hora">
+
+        <label>Lugar</label>
+        <input type="text" name="lugar" placeholder="Salón de Eventos">
+
+        <label>Dirección</label>
+        <input type="text" name="direccion" placeholder="Avda. Principal 123">
+
+        <label>Mensaje</label>
+        <textarea name="mensaje" rows="4" placeholder="Te esperamos para compartir este día especial"></textarea>
+
+        <label>Imagen principal</label>
+        <input type="file" name="imagen" accept="image/*">
+
+        <button type="submit">Guardar invitación</button>
+    </form>
+
+    <a class="volver" href="/admin">Volver</a>
+</div>
+
+</body>
+</html>

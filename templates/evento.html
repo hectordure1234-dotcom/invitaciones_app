@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ evento.titulo }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="evento-body">
+
+<div class="invitacion">
+
+    {% if evento.imagen %}
+    <img class="hero-img" src="/static/uploads/{{ evento.imagen }}" alt="Imagen del evento">
+    {% endif %}
+
+    <h1>{{ evento.nombre }}</h1>
+
+    {% if evento.edad %}
+    <h2>¡Cumple {{ evento.edad }} años!</h2>
+    {% endif %}
+
+    <p class="mensaje">{{ evento.mensaje }}</p>
+
+    <div class="info-box">
+        <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+        <p><strong>Hora:</strong> {{ evento.hora }}</p>
+        <p><strong>Lugar:</strong> {{ evento.lugar }}</p>
+        <p><strong>Dirección:</strong> {{ evento.direccion }}</p>
+    </div>
+
+    <div class="confirmar-box">
+        <h3>Confirmar asistencia</h3>
+
+        <form action="/{{ evento.slug }}/confirmar" method="post">
+            <input type="text" name="nombre" required placeholder="Tu nombre">
+
+            <input type="number" name="cantidad" min="1" value="1" placeholder="Cantidad">
+
+            <textarea name="mensaje" rows="3" placeholder="Mensaje opcional"></textarea>
+
+            <button type="submit">Confirmar</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
